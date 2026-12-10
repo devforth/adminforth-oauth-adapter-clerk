@@ -4,6 +4,9 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "publishConfig": {
     "access": "public"
   },
@@ -20,7 +23,7 @@
   },
   "homepage": "https://adminforth.dev/docs/tutorial/Adapters/oauth2-adapters/#clerk-oauth-adapter",
   "dependencies": {
-    "jose": "^6.2.3"
+    "jose": "^6.2.19"
   },
   "peerDependencies": {
     "adminforth": "^4.7.3"
@@ -51,9 +54,9 @@
     ]
   },
   "devDependencies": {
-    "adminforth": "^4.7.3",
-    "semantic-release": "^24.2.1",
+    "adminforth": "^4.28.3",
+    "semantic-release": "^25.0.9",
     "semantic-release-slack-bot": "^4.0.2",
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.2"
   }
 }
