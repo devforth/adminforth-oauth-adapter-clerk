@@ -4,6 +4,7 @@ import { createRemoteJWKSet, jwtVerify } from "jose";
 type ClerkIdTokenClaims = {
   sub?: string;
   email?: string;
+  email_verified?: boolean;
   name?: string;
   picture?: string;
 };
@@ -78,7 +79,8 @@ export default class AdminForthAdapterClerkOauth2 implements OAuth2Adapter {
           return {
             provider: this.constructor.name,
             subject: claims.sub,
-            email: claims.email,
+            // anyone can sign up in Clerk with any address when "Verify at sign-up" is off, so an unverified one must not match an existing user
+            email: claims.email_verified === true ? claims.email : undefined,
             fullName: claims.name,
             profilePictureUrl: claims.picture,
           };
@@ -101,7 +103,7 @@ export default class AdminForthAdapterClerkOauth2 implements OAuth2Adapter {
       return {
         provider: this.constructor.name,
         subject: userData.sub,
-        email: userData.email,
+        email: userData.email_verified === true ? userData.email : undefined,
         fullName: userData.name,
         profilePictureUrl: userData.picture
       };
